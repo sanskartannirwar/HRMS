@@ -1,0 +1,26 @@
+<div class="layout">
+  <div class="header">
+    <app-header></app-header>
+  </div>
+  <div class="sidebar">
+    <div class="app-container">
+      <div class="position-relative">
+        <app-sidebar [isSidebarCollapsed]="isSidebarCollapsed" (sidebarToggle)="onSidebarToggle()">
+        </app-sidebar>
+        <button
+          class="sidebar-toggle-btn"
+          [ngClass]="{ 'sidebar-collapsed': isSidebarCollapsed }"
+          (click)="onSidebarToggle()"
+        >
+          <i [class]="isSidebarCollapsed ? 'fas fa-arrow-right' : 'fas fa-arrow-left'"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="main-content">
+    <router-outlet />
+  </div>
+  <div class="footer">
+    <app-footer-component></app-footer-component>
+  </div>
+</div>

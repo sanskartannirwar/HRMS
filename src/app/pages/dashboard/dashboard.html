@@ -1,0 +1,678 @@
+<!-- <div class="boxes">
+  @if (roleName === 'Admin') {
+    <div class="box">
+      <b>Total Employees : </b>
+      {{ this.datacount }}
+    </div>
+
+    <div class="box2">
+      <b> Present Today : </b>
+      {{ this.attendanceCount }}
+    </div>
+
+    <div class="box3">
+      <b> Pending Leaves : </b>
+      {{ this.leaveCount }}
+    </div>
+  }
+  @if (roleName === 'Employee') {
+    <div>
+      <div>
+        <h2>
+          Hi <b>{{ empName }}</b> ,Welcome to HRMS portal
+        </h2>
+      </div>
+      <div class="d-flex no-wrap">
+        <div class="box">
+          <div class="date">Date: {{ istDateTime | date: 'dd/MM/yyyy ' }}</div>
+        </div>
+        <div class="box2">
+          <div>Check In : {{ checkInTime || '09:00' }}</div>
+
+          <div>Check Out : {{ checkOutTime || '19:00' }}</div>
+        </div>
+        <div class="box3">
+          <div>
+            <b>Leave Balance :{{ leaveBalance || 12 }}</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+@if (roleName === 'HR') {
+  <div class="d-flex no-wrap">
+    <div class="box">
+      <div><b>Attendance Summary : </b></div>
+      <div><b>Present Today :</b> {{ this.todayvalue }}</div>
+      <div><b>Absent Today :</b> {{ this.todayvalue2 }}</div>
+      <div><b>Halfday Toady </b> {{ this.todayvalue3 }}</div>
+    </div>
+
+    <div class="box2">
+      <div><b> Pending Leave Requests:</b>{{ this.leaveCount }}</div>
+    </div>
+  </div>
+} -->
+
+<div class="topContent mb-2">
+  <h1><b> Dashboard </b></h1>
+  @if (roleName === 'Admin') {
+    <p-button label="Add Empoyee" severity="info" class="buttonstyles" (click)="showDialogAdd()">
+    </p-button>
+  }
+  @if (roleName === 'HR') {
+    <span>
+      <p-button
+        label="Manage Employees"
+        severity="help"
+        routerLink="/EmployeeManagement"
+      ></p-button>
+      <p-button label="Attendance Entry" class="m-4" (click)="showDialogAdd2()"></p-button>
+    </span>
+  }
+  @if (roleName === 'Employee') {
+    <p-button
+      label="Apply Leave"
+      severity="info"
+      class="buttonstyles"
+      (click)="showDialogAdd3()"
+    ></p-button>
+  }
+</div>
+
+<div class="boxes-container">
+  <div class="dashboard-layout">
+    <div class="boxes-container2">
+      @if (roleName === 'Admin') {
+        <app-card-component
+          label="Total Employees"
+          [value]="datacount"
+          bgColor="cornflowerblue"
+        ></app-card-component>
+        <app-card-component
+          label="Present Today"
+          [value]="attendanceCount"
+          bgColor="rgb(190, 211, 1)"
+        ></app-card-component>
+        <app-card-component
+          label="Pending Leaves"
+          [value]="leaveCount"
+          bgColor="rgb(241, 41, 6)"
+        ></app-card-component>
+
+        <!-- 
+import { Component, OnInit, inject } from '@angular/core';
+import { Table, TableModule } from 'primeng/table';
+import { ProductService } from '@/service/productservice';
+import { Product } from '@/domain/product'; -->
+
+        <div class="card">
+          <h1>Leave Requests</h1>
+          <p-table [value]="employeesLeave" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template #header>
+              <tr>
+                <th>Name</th>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Status</th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-employeesLeave>
+              <tr>
+                <td>{{ employeesLeave.employeeName }}</td>
+                <td>{{ employeesLeave.fromDate }}</td>
+                <td>{{ employeesLeave.toDate }}</td>
+                <td>{{ employeesLeave.status }}</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      }
+
+      @if (roleName === 'Employee') {
+        <div class="w-full">
+          <h2>
+            Hi <b>{{ empName }}</b>, Welcome to HRMS portal
+          </h2>
+          <div class="boxes-container">
+            <app-card-component
+              label="Date"
+              [value]="istDateTime | date: 'dd/MM/yyyy'"
+              bgColor="cornflowerblue"
+            ></app-card-component>
+            <app-card-component
+              label="Check In / Out"
+              [value]="(checkInTime || '09:00') + ' - ' + (checkOutTime || '19:00')"
+              bgColor="rgb(190, 211, 1)"
+            ></app-card-component>
+            <app-card-component
+              label="Leave Balance"
+              [value]="leaveBalance || 12"
+              bgColor="rgb(241, 41, 6)"
+            ></app-card-component>
+          </div>
+        </div>
+      }
+
+      @if (roleName === 'HR') {
+        <app-card-component
+          label="Present Today"
+          [value]="todayvalue"
+          bgColor="cornflowerblue"
+        ></app-card-component>
+        <app-card-component
+          label="Absent Today"
+          [value]="todayvalue2"
+          bgColor="rgb(241, 41, 6)"
+        ></app-card-component>
+        <app-card-component
+          label="Half Day Today"
+          [value]="todayvalue3"
+          bgColor="rgb(190, 211, 1)"
+        ></app-card-component>
+        <app-card-component
+          label="Pending Leave Requests"
+          [value]="leaveCount"
+          bgColor="#673AB7"
+        ></app-card-component>
+      }
+    </div>
+
+    <form [formGroup]="employeeForm">
+      <p-dialog
+        header="{{ isEditMode ? 'Edit Employee' : 'Add employee' }}"
+        [modal]="true"
+        [(visible)]="visible"
+        [style]="{ width: '50rem' }"
+        [focusOnShow]="false"
+      >
+        <div class="grid">
+          <div class="col-4">
+            <div class="mb-4 mt-2">
+              <p-floatlabel variant="on">
+                <input pInputText id="" formControlName="fullName" autocomplete="off" />
+                <label for=""> Enter Full Name</label>
+              </p-floatlabel>
+
+              @if (
+                employeeForm.get('fullName')?.invalid &&
+                (employeeForm.get('fullName')?.touched || employeeForm.get('fullName')?.dirty)
+              ) {
+                <div class="text-danger small mt-1">
+                  @if (employeeForm.get('fullName')?.hasError('required')) {
+                    <span> Full Name is required.</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-4">
+            <div class="mb-4 mt-2">
+              <p-floatlabel variant="on">
+                <p-select
+                  [options]="departments"
+                  formControlName="department"
+                  optionLabel="label"
+                  optionValue="value"
+                  class="w-full"
+                ></p-select>
+                <label for="float-label">Select departments</label>
+              </p-floatlabel>
+
+              @if (
+                employeeForm.get('department')?.invalid &&
+                (employeeForm.get('department')?.touched || employeeForm.get('department')?.dirty)
+              ) {
+                <div class="text-danger small mt-1">
+                  @if (employeeForm.get('department')?.hasError('required')) {
+                    <span> Department is required.</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-4">
+            <div class="mb-4 mt-2">
+              <p-floatlabel variant="on">
+                <p-select
+                  [options]="designations"
+                  formControlName="designation"
+                  optionLabel="label"
+                  optionValue="value"
+                  class="w-full"
+                ></p-select>
+                <label for="float-label">Select Designations</label>
+              </p-floatlabel>
+
+              @if (
+                employeeForm.get('designation')?.invalid &&
+                (employeeForm.get('designation')?.touched || employeeForm.get('designation')?.dirty)
+              ) {
+                <div class="text-danger small mt-1">
+                  @if (employeeForm.get('designation')?.hasError('required')) {
+                    <span> Designation is required.</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-4">
+            <div class="mb-4 mt-2">
+              <p-floatlabel variant="on">
+                <input
+                  pInputText
+                  id=""
+                  formControlName="phone"
+                  autocomplete="off"
+                  maxlength="10"
+                  min="1"
+                  step="1"
+                  onkeypress="
+                    return event.keyCode === 8 || (event.charCode >= 48 && event.charCode <= 57);
+                  "
+                />
+                <label for=""> Enter Phone</label>
+              </p-floatlabel>
+
+              @if (
+                employeeForm.get('phone')?.invalid &&
+                (employeeForm.get('phone')?.touched || employeeForm.get('phone')?.dirty)
+              ) {
+                <div class="text-danger small mt-1">
+                  @if (employeeForm.get('phone')?.hasError('required')) {
+                    <span> Phone is required.</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-4">
+            <div class="mb-4 mt-2">
+              <p-floatlabel variant="on">
+                <p-select
+                  [options]="role"
+                  formControlName="role"
+                  optionLabel="label"
+                  optionValue="value"
+                  class="w-full"
+                ></p-select>
+                <label for="float-label">Select Role</label>
+              </p-floatlabel>
+
+              @if (
+                employeeForm.get('role')?.invalid &&
+                (employeeForm.get('role')?.touched || employeeForm.get('role')?.dirty)
+              ) {
+                <div class="text-danger small mt-1">
+                  @if (employeeForm.get('role')?.hasError('required')) {
+                    <span> Role is required.</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-4">
+            <div class="mb-4 mt-2">
+              <p-floatlabel variant="on">
+                <input pInputText id="" formControlName="email" autocomplete="off" />
+                <label for=""> Enter Email</label>
+              </p-floatlabel>
+
+              @if (
+                employeeForm.get('email')?.invalid &&
+                (employeeForm.get('email')?.touched || employeeForm.get('email')?.dirty)
+              ) {
+                <div class="text-danger small mt-1">
+                  @if (employeeForm.get('email')?.hasError('required')) {
+                    <span> Email is required.</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-4">
+            <div class="mb-4 mt-2">
+              <p-floatlabel variant="on">
+                <p-select
+                  [options]="statusOptions"
+                  formControlName="status"
+                  optionLabel="label"
+                  optionValue="value"
+                  class="w-full"
+                ></p-select>
+                <label for="float-label">Select Status</label>
+              </p-floatlabel>
+
+              @if (
+                employeeForm.get('status')?.invalid &&
+                (employeeForm.get('status')?.touched || employeeForm.get('status')?.dirty)
+              ) {
+                <div class="text-danger small mt-1">
+                  @if (employeeForm.get('status')?.hasError('required')) {
+                    <span> Status is required.</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="submitBlock">
+          <p-button label="Cancel" severity="secondary" (click)="visible = false" />
+          <p-button label="submit" (click)="submit()" class="ml-2" />
+        </div>
+      </p-dialog>
+    </form>
+
+    <form [formGroup]="attendanceForm">
+      <p-dialog
+        header="Add Attendance "
+        [modal]="true"
+        [(visible)]="visible2"
+        [style]="{ width: '50rem' }"
+        [focusOnShow]="false"
+      >
+        <div class="mb-4 mt-2">
+          <p-floatlabel variant="on">
+            <p-select
+              [options]="employeeDropdownOptions"
+              formControlName="employeeName"
+              optionLabel="label"
+              optionLabel="label"
+              optionValue="value"
+              [appendTo]="'body'"
+              class="w-full"
+            ></p-select>
+
+            <label for="leaveType"> Employee Name </label>
+          </p-floatlabel>
+
+          <!-- Error Message -->
+          @if (
+            attendanceForm.get('employeeName')?.invalid &&
+            (attendanceForm.get('employeeName')?.touched ||
+              attendanceForm.get('employeeName')?.dirty)
+          ) {
+            <div class="text-danger small mt-1">
+              @if (attendanceForm.get('employeeName')?.hasError('required')) {
+                <span> employee Name is required.</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="grid">
+          <div class="col-6">
+            <div class="mb-4">
+              <p-floatlabel variant="on">
+                <p-select
+                  [options]="attendanceStatuses"
+                  formControlName="status"
+                  optionLabel="label"
+                  optionValue="value"
+                  [appendTo]="'body'"
+                  class="w-full"
+                ></p-select>
+                <label for="float-label"> Status </label>
+              </p-floatlabel>
+
+              <!-- Error Message -->
+              @if (
+                attendanceForm.get('status')?.invalid &&
+                (attendanceForm.get('status')?.touched || attendanceForm.get('status')?.dirty)
+              ) {
+                <div class="text-danger small mt-1">
+                  @if (attendanceForm.get('status')?.hasError('required')) {
+                    <span> status is required.</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="flex-auto">
+              <p-fluid class="w-full">
+                <p-floatlabel variant="on">
+                  <p-datepicker
+                    formControlName="date"
+                    [showIcon]="true"
+                    inputId="buttondisplay"
+                    [showOnFocus]="false"
+                    [appendTo]="'body'"
+                    dateFormat="dd/mm/yy"
+                  />
+                  <label for="attendance-date">Attendance Date</label>
+                </p-floatlabel>
+              </p-fluid>
+            </div>
+            @if (
+              attendanceForm.get('date')?.invalid &&
+              (attendanceForm.get('date')?.touched || attendanceForm.get('date')?.dirty)
+            ) {
+              <div class="text-danger small">
+                @if (attendanceForm.get('date')?.hasError('required')) {
+                  <span> date is required.</span>
+                }
+              </div>
+            }
+          </div>
+          @if (
+            attendanceForm.get('status')?.value === 'Present' ||
+            attendanceForm.get('status')?.value === 'Half Day'
+          ) {
+            <div class="col-6">
+              <div class="mb-4">
+                <p-floatlabel variant="on">
+                  <p-datepicker
+                    id="attendance-time"
+                    formControlName="checkInTime"
+                    [timeOnly]="true"
+                    hourFormat="24"
+                    [showIcon]="true"
+                    [appendTo]="'body'"
+                    iconDisplay="input"
+                    styleClass="w-full"
+                    fluid
+                  >
+                  </p-datepicker>
+                  <label for="attendance-time">Check-in Time</label>
+                </p-floatlabel>
+
+                @if (
+                  attendanceForm.get('checkInTime')?.invalid &&
+                  (attendanceForm.get('checkInTime')?.touched ||
+                    attendanceForm.get('checkInTime')?.dirty)
+                ) {
+                  <div class="text-danger small">
+                    @if (attendanceForm.get('checkInTime')?.hasError('required')) {
+                      <span> Check-in Time is required.</span>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="mb-4">
+                <p-floatlabel variant="on">
+                  <p-datepicker
+                    id="attendance-time"
+                    formControlName="checkOutTime"
+                    [timeOnly]="true"
+                    hourFormat="24"
+                    [showIcon]="true"
+                    [appendTo]="'body'"
+                    iconDisplay="input"
+                    styleClass="w-full"
+                    fluid
+                  >
+                  </p-datepicker>
+                  <label for="attendance-time">Check-Out Time</label>
+                </p-floatlabel>
+
+                @if (
+                  attendanceForm.get('checkOutTime')?.invalid &&
+                  (attendanceForm.get('checkOutTime')?.touched ||
+                    attendanceForm.get('checkOutTime')?.dirty)
+                ) {
+                  <div class="text-danger small mt-1">
+                    @if (attendanceForm.get('checkOutTime')?.hasError('required')) {
+                      <span> Check-Out Time is required.</span>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="submitBlock">
+          <p-button label="Cancel" severity="secondary" (click)="visible2 = false" />
+          <p-button label="submit" (click)="submitAttendance()" class="ml-2" />
+        </div>
+      </p-dialog>
+    </form>
+
+    <form [formGroup]="leavesForm">
+      <p-dialog
+        header="Add Leaves"
+        [modal]="true"
+        styleClass="custom-grey-dialog"
+        [(visible)]="visible3"
+        [style]="{ width: '50rem' }"
+        [focusOnShow]="false"
+      >
+        <!-- <div class="col-6"> -->
+        <div class="grid">
+          <!-- leaveType -->
+          <div class="col-6">
+            <div class="mb-4 mt-2">
+              <p-floatlabel variant="on">
+                <p-select
+                  [options]="leaveTypes"
+                  formControlName="leaveType"
+                  optionLabel="label"
+                  optionValue="value"
+                  [appendTo]="'body'"
+                  class="w-full"
+                ></p-select>
+
+                <label for="leaveType"> Leave Type </label>
+              </p-floatlabel>
+
+              <!-- Error Message -->
+              @if (
+                leavesForm.get('leaveType')?.invalid &&
+                (leavesForm.get('leaveType')?.touched || leavesForm.get('leaveType')?.dirty)
+              ) {
+                <div class="text-danger small mt-1">
+                  @if (leavesForm.get('leaveType')?.hasError('required')) {
+                    <span>leaveType is required.</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- reason -->
+          <div class="col-6">
+            <div class="mb-4 mt-2">
+              <p-floatlabel variant="on">
+                <input pInputText formControlName="reason" autocomplete="off" class="w-100" />
+                <label for="reason"> Reason </label>
+              </p-floatlabel>
+
+              @if (
+                leavesForm.get('reason')?.invalid &&
+                (leavesForm.get('reason')?.touched || leavesForm.get('reason')?.dirty)
+              ) {
+                <div class="text-danger small mt-1">
+                  @if (leavesForm.get('reason')?.hasError('required')) {
+                    <span> Reason is required.</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <!-- fromDate -->
+          <div class="col-6">
+            <div class="mb-4 mt-2">
+              <div class="flex-auto">
+                <p-fluid class="w-full">
+                  <p-floatlabel variant="on">
+                    <p-datepicker
+                      formControlName="fromDate"
+                      [showIcon]="true"
+                      inputId="buttondisplay"
+                      [showOnFocus]="false"
+                      [appendTo]="'body'"
+                      dateFormat="dd/mm/yy"
+                    />
+
+                    <label for="attendance-date"> From Date</label>
+                  </p-floatlabel>
+                </p-fluid>
+
+                @if (
+                  leavesForm.get('fromDate')?.invalid &&
+                  (leavesForm.get('fromDate')?.touched || leavesForm.get('fromDate')?.dirty)
+                ) {
+                  <div class="text-danger small">
+                    @if (leavesForm.get('fromDate')?.hasError('required')) {
+                      <span> fromDate is required.</span>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- toDate -->
+          <div class="col-6">
+            <div class="mb-4 mt-2">
+              <div class="flex-auto">
+                <p-fluid class="w-full">
+                  <p-floatlabel variant="on">
+                    <p-datepicker
+                      formControlName="toDate"
+                      [showIcon]="true"
+                      inputId="buttondisplay"
+                      [showOnFocus]="false"
+                      [appendTo]="'body'"
+                      dateFormat="dd/mm/yy"
+                    />
+                    <label for="attendance-date"> To Date</label>
+                  </p-floatlabel>
+                </p-fluid>
+
+                @if (
+                  leavesForm.get('toDate')?.invalid &&
+                  (leavesForm.get('toDate')?.touched || leavesForm.get('toDate')?.dirty)
+                ) {
+                  <div class="text-danger small">
+                    @if (leavesForm.get('toDate')?.hasError('required')) {
+                      <span> fromDate is required.</span>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="submitBlock">
+          <p-button label="Cancel" severity="secondary" (click)="visible3 = false" />
+          <p-button label="submit" (click)="submitleave()" class="ml-2" />
+        </div>
+      </p-dialog>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,285 @@
+<div class="topContent">
+  <h2><b> Leave Management</b></h2>
+  <p-button label="Add Leave" severity="success" (click)="Addialog()"> </p-button>
+</div>
+
+@if (isLoading) {
+  <app-loader-spinner [isLoading]="isLoading"></app-loader-spinner>
+} @else {
+  <p-tabs [(value)]="activeTab">
+    <p-tablist>
+      <p-tab value="0" class="tabHeading"> Calender View </p-tab>
+      <p-tab value="1" class="tabHeading"> Leave display </p-tab>
+    </p-tablist>
+  </p-tabs>
+  <p-tabs [(value)]="activeTab">
+    <p-tabpanels>
+      <p-tabpanel value="0">
+        <div class="card">
+          <div class="headCard">
+            <!-- Header Card -->
+            <p-card>
+              <div class="flex justify-content-between align-items-center">
+                <!-- Left: Month navigation -->
+                <div class="flex align-items-center gap-2">
+                  <i class="pi pi-angle-left" style="color: rgb(13, 14, 13)" (click)="goPrev()"></i>
+                  <h3 class="m-0">{{ currentTitle }}</h3>
+
+                  <i
+                    class="pi pi-angle-right"
+                    style="color: rgb(13, 14, 13)"
+                    (click)="goNext()"
+                  ></i>
+                </div>
+              </div>
+            </p-card>
+          </div>
+
+          <div class="contentCard">
+            <p-card>
+              <full-calendar #calendar [options]="calendarOptions"></full-calendar>
+              <p-contextMenu #cm [model]="menuItems"></p-contextMenu>
+            </p-card>
+          </div>
+        </div>
+      </p-tabpanel>
+      <p-tabpanel value="1">
+        <div class="card">
+          <p-table [value]="leaveData" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template #header>
+              <tr>
+                <th>Employee Name</th>
+                <th>leaves</th>
+              </tr>
+            </ng-template>
+            <ng-template #body let-leave>
+              <tr>
+                <td>{{ leave.fullName }}</td>
+                <td>{{ leave.remainingBalance }}</td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+}
+
+<form [formGroup]="leavesForm">
+  <p-dialog
+    header="{{ isEditMode ? 'Edit Leaves' : 'Add Leaves' }}"
+    [modal]="true"
+    styleClass="custom-grey-dialog"
+    [(visible)]="visible"
+    [style]="{ width: '50rem' }"
+    [focusOnShow]="false"
+  >
+    <div class="grid">
+      @if (roleName === 'Admin' || roleName === 'HR') {
+        <div class="col-6">
+          <div class="mb-4 mt-2">
+            <p-floatlabel variant="on">
+              <p-select
+                [options]="employeeDropdownOptions"
+                formControlName="employeeName"
+                optionLabel="label"
+                optionValue="value"
+                [appendTo]="'body'"
+                class="w-full"
+              ></p-select>
+
+              <label for="leaveType"> Employee Name </label>
+            </p-floatlabel>
+          </div>
+        </div>
+      }
+      <div class="col-6">
+        <div class="mb-4 mt-2">
+          <p-floatlabel variant="on">
+            <p-select
+              [options]="leaveTypes"
+              formControlName="leaveType"
+              optionLabel="label"
+              optionValue="value"
+              [appendTo]="'body'"
+              class="w-full"
+            ></p-select>
+
+            <label for="leaveType"> Leave Type </label>
+          </p-floatlabel>
+
+          @if (
+            leavesForm.get('leaveType')?.invalid &&
+            (leavesForm.get('leaveType')?.touched || leavesForm.get('leaveType')?.dirty)
+          ) {
+            <div class="text-danger small mt-1">
+              @if (leavesForm.get('leaveType')?.hasError('required')) {
+                <span>leaveType is required.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-6">
+        <div class="mb-4 mt-2">
+          <p-floatlabel variant="on">
+            <input pInputText formControlName="reason" autocomplete="off" class="w-100" />
+            <label for="reason"> Reason </label>
+          </p-floatlabel>
+
+          @if (
+            leavesForm.get('reason')?.invalid &&
+            (leavesForm.get('reason')?.touched || leavesForm.get('reason')?.dirty)
+          ) {
+            <div class="text-danger small mt-1">
+              @if (leavesForm.get('reason')?.hasError('required')) {
+                <span> Reason is required.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-6">
+        <div class="mb-4 mt-2">
+          <div class="flex-auto">
+            <p-fluid class="w-full">
+              <p-floatlabel variant="on">
+                <p-datepicker
+                  formControlName="fromDate"
+                  [showIcon]="true"
+                  [maxDate]="leavesForm.get('toDate')?.value"
+                  [showIcon]="true"
+                  inputId="buttondisplay"
+                  [showOnFocus]="false"
+                  [appendTo]="'body'"
+                  dateFormat="dd/mm/yy"
+                />
+
+                <label for="attendance-date"> From Date</label>
+              </p-floatlabel>
+            </p-fluid>
+
+            @if (
+              leavesForm.get('fromDate')?.invalid &&
+              (leavesForm.get('fromDate')?.touched || leavesForm.get('fromDate')?.dirty)
+            ) {
+              <div class="text-danger small">
+                @if (leavesForm.get('fromDate')?.hasError('required')) {
+                  <span> fromDate is required.</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- toDate -->
+      <div class="col-6 mt-2">
+        <div class="flex-auto">
+          <p-fluid class="w-full">
+            <p-floatlabel variant="on">
+              <p-datepicker
+                formControlName="toDate"
+                [showIcon]="true"
+                [minDate]="leavesForm.get('fromDate')?.value"
+                [showIcon]="true"
+                inputId="buttondisplay"
+                [showOnFocus]="false"
+                [appendTo]="'body'"
+                dateFormat="dd/mm/yy"
+              />
+              <label for="attendance-date"> To Date</label>
+            </p-floatlabel>
+          </p-fluid>
+
+          @if (
+            leavesForm.get('toDate')?.invalid &&
+            (leavesForm.get('toDate')?.touched || leavesForm.get('toDate')?.dirty)
+          ) {
+            <div class="text-danger small">
+              @if (leavesForm.get('toDate')?.hasError('required')) {
+                <span> fromDate is required.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      @if (roleName === 'Admin' || roleName === 'HR') {
+        <div class="col-6">
+          <div class="flex-auto">
+            <p-select
+              [options]="leaveStatus"
+              [appendTo]="'body'"
+              optionLabel="label"
+              optionValue="value"
+              formControlName="status"
+              placeholder="Select status"
+              panelStyleClass="white-dropdown-panel"
+              class="w-full"
+            ></p-select>
+
+            @if (
+              leavesForm.get('status')?.invalid &&
+              (leavesForm.get('status')?.touched || leavesForm.get('status')?.dirty)
+            ) {
+              <div class="text-danger small">
+                @if (leavesForm.get('status')?.hasError('required')) {
+                  <span> status is required.</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="submitBlock">
+      <p-button label="Cancel" severity="secondary" (click)="visible = false" />
+      <p-button label="submit" (click)="submit()" class="ml-2" />
+    </div>
+  </p-dialog>
+</form>
+
+<p-dialog
+  header="Leave Details"
+  [modal]="true"
+  [style]="{ width: '50rem' }"
+  [(visible)]="visibleView"
+>
+  @if (selectedLeaveDetail) {
+    <div class="flex flex-nowrap mb-2">
+      <label class="font-bold block mr-2">Employee Name:</label>
+      <span>{{ selectedLeaveDetail.employeeName }}</span>
+    </div>
+
+    <div class="flex flex-nowrap mb-2">
+      <label class="font-bold block mr-2">Leave Type:</label>
+      <span>{{ selectedLeaveDetail.leaveType }}</span>
+    </div>
+
+    <div class="flex flex-nowrap mb-2">
+      <label class="font-bold block mr-2">Status:</label>
+      <span>{{ selectedLeaveDetail.status }}</span>
+    </div>
+
+    <div class="flex flex-nowrap mb-2">
+      <label class="font-bold block mr-2">Reason:</label>
+      <span>{{ selectedLeaveDetail.reason }}</span>
+    </div>
+
+    <div class="flex flex-nowrap mb-2">
+      <label class="font-bold block mr-2">Start Date:</label>
+      <span>{{ selectedLeaveDetail.fromDate | date: 'dd/MM/yyyy' }}</span>
+    </div>
+
+    <div class="flex flex-nowrap mb-2">
+      <label class="font-bold block mr-2">End Date:</label>
+      <span>{{ selectedLeaveDetail.toDate | date: 'dd/MM/yyyy' }}</span>
+    </div>
+  } @else {
+    <div class="text-center p-3">No record found.</div>
+  }
+</p-dialog>

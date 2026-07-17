@@ -1,0 +1,17 @@
+<div class="sidebar">
+  <div class="sidebar-header">
+    <a href="#" class="sidebar-logo">{{ isSidebarCollapsed ? 'C' : 'HRMS' }}</a>
+  </div>
+  <div class="sidebar-menu">
+    <ul>
+      <ng-container *ngFor="let item of menuItems">
+        <li class="sidebar-menu-item" *ngIf="isPermission(item.permission)">
+          <a [routerLink]="item.route" routerLinkActive="menu-item-active" class="sidebar-item">
+            <i [class]="item.icon"></i>
+            <span class="sidebar-item-text">{{ item.label }}</span>
+          </a>
+        </li>
+      </ng-container>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,78 @@
+<div class="loginBox">
+  <p-card  class="row align-items-center login-card">
+
+    <ng-template pTemplate="header">
+      <div class="custom-login-header">
+        Sign In
+      </div>
+    </ng-template>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="mb-2">
+        <div class="mb-2">
+          <p-inputgroup class="inputbox">
+            <p-inputgroup-addon>
+              <i>&#64; </i>
+            </p-inputgroup-addon>
+            <p-floatlabel variant="on">
+              <input
+                pInputText
+                id="email"
+                formControlName="email"
+                placeholder="Enter Email Address "
+                autocomplete="off"
+                class="w-full"
+              />
+              <label for="email">Email Address <sup class="star-ui">*</sup> </label>
+            </p-floatlabel>
+          </p-inputgroup>
+
+          @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+            <div class="text-danger small mb-2">
+              @if (loginForm.get('email')?.errors?.['required']) {
+                <div>Email is required.</div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-2">
+          <p-inputgroup class="inputbox">
+            <p-inputgroup-addon>
+              <i class="pi pi-lock"> </i>
+            </p-inputgroup-addon>
+            <p-floatlabel variant="on">
+              <input
+                pInputText
+                id="password"
+                formControlName="password"
+                placeholder="Enter Password"
+                autocomplete="off"
+                class="w-full"
+              />
+              <label for="password"> Password <sup class="star-ui">*</sup></label>
+            </p-floatlabel>
+          </p-inputgroup>
+
+          @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+            <div class="text-danger small mb-2">
+              @if (loginForm.get('password')?.errors?.['required']) {
+                <div>Password is required.</div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end">
+        <p-button
+          type="submit"
+          label="Log In"
+          severity="success"
+          class="submitButton"
+          pRipple
+        ></p-button>
+      </div>
+    </form>
+  </p-card>
+</div>

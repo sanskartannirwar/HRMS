@@ -1,0 +1,201 @@
+<div class="topContent">
+  <h2><b>Attendance Management </b></h2>
+
+  @if (roleName === 'Admin' || roleName === 'HR') {
+    <p-button label="Add Attendance" severity="success" (click)="showDialogAdd()"> </p-button>
+  }
+</div>
+
+@if (isLoading) {
+  <app-loader-spinner [isLoading]="isLoading"></app-loader-spinner>
+} @else {
+  <app-table-component
+    [colArray]="collist"
+    [gridData]="data"
+    (onEdit)="showDialogEdit($event)"
+    [paginator]="true"
+    [rows]="5"
+    (onDelete)="deleteAttendance($event)"
+  >
+    ></app-table-component
+  >
+}
+<p-confirmDialog></p-confirmDialog>
+
+<form [formGroup]="attendanceForm">
+  <p-dialog
+    header="{{ isEditMode ? 'Edit Attendance' : 'Add Attendance' }}"
+    [modal]="true"
+    [(visible)]="visible"
+    [style]="{ width: '50rem' }"
+    [focusOnShow]="false"
+  >
+    <div class="mb-4 mt-2">
+      <p-floatlabel variant="on">
+        <p-select
+          [options]="employeeDropdownOptions"
+          formControlName="employeeName"
+          optionLabel="label"
+          optionLabel="label"
+          optionValue="value"
+          [appendTo]="'body'"
+          class="w-full"
+        ></p-select>
+
+        <label for="leaveType"> Employee Name </label>
+      </p-floatlabel>
+
+      <!-- Error Message -->
+      @if (
+        attendanceForm.get('employeeName')?.invalid &&
+        (attendanceForm.get('employeeName')?.touched || attendanceForm.get('employeeName')?.dirty)
+      ) {
+        <div class="text-danger small mt-1">
+          @if (attendanceForm.get('employeeName')?.hasError('required')) {
+            <span> employee Name is required.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="grid">
+      <div class="col-6">
+        <div class="mb-4">
+          <p-floatlabel variant="on">
+            <p-select
+              [options]="attendanceStatuses"
+              formControlName="status"
+              optionLabel="label"
+              optionValue="value"
+              [appendTo]="'body'"
+              class="w-full"
+            ></p-select>
+            <label for="float-label"> Status </label>
+          </p-floatlabel>
+
+          <!-- Error Message -->
+          @if (
+            attendanceForm.get('status')?.invalid &&
+            (attendanceForm.get('status')?.touched || attendanceForm.get('status')?.dirty)
+          ) {
+            <div class="text-danger small mt-1">
+              @if (attendanceForm.get('status')?.hasError('required')) {
+                <span> status is required.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="flex-auto">
+          <p-fluid class="w-full">
+            <p-floatlabel variant="on">
+              <p-datepicker
+                formControlName="date"
+                [showIcon]="true"
+                inputId="buttondisplay"
+                [showOnFocus]="false"
+                [appendTo]="'body'"
+                dateFormat="dd/mm/yy"
+              />
+              <label for="attendance-date">Attendance Date</label>
+            </p-floatlabel>
+          </p-fluid>
+        </div>
+        @if (
+          attendanceForm.get('date')?.invalid &&
+          (attendanceForm.get('date')?.touched || attendanceForm.get('date')?.dirty)
+        ) {
+          <div class="text-danger small">
+            @if (attendanceForm.get('date')?.hasError('required')) {
+              <span> date is required.</span>
+            }
+          </div>
+        }
+      </div>
+      @if (
+        attendanceForm.get('status')?.value === 'Present' ||
+        attendanceForm.get('status')?.value === 'Half Day'
+      ) {
+        <div class="col-6">
+          <div class="mb-4">
+            <p-floatlabel variant="on">
+              <p-datepicker
+                id="attendance-time"
+                formControlName="checkInTime"
+                [timeOnly]="true"
+                hourFormat="24"
+                [showIcon]="true"
+                [appendTo]="'body'"
+                iconDisplay="input"
+                styleClass="w-full"
+                fluid
+              >
+              </p-datepicker>
+              <label for="attendance-time">Check-in Time</label>
+            </p-floatlabel>
+
+            @if (
+              attendanceForm.get('checkInTime')?.invalid &&
+              (attendanceForm.get('checkInTime')?.touched ||
+                attendanceForm.get('checkInTime')?.dirty)
+            ) {
+              <div class="text-danger small">
+                @if (attendanceForm.get('checkInTime')?.hasError('required')) {
+                  <span> Check-in Time is required.</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="col-6">
+          <div class="mb-4">
+            <p-floatlabel variant="on">
+              <p-datepicker
+                id="attendance-time"
+                formControlName="checkOutTime"
+                [timeOnly]="true"
+                hourFormat="24"
+                [showIcon]="true"
+                [appendTo]="'body'"
+                iconDisplay="input"
+                styleClass="w-full"
+                fluid
+              >
+              </p-datepicker>
+              <label for="attendance-time">Check-Out Time</label>
+            </p-floatlabel>
+
+            @if (
+              attendanceForm.get('checkOutTime')?.invalid &&
+              (attendanceForm.get('checkOutTime')?.touched ||
+                attendanceForm.get('checkOutTime')?.dirty)
+            ) {
+              <div class="text-danger small mt-1">
+                @if (attendanceForm.get('checkOutTime')?.hasError('required')) {
+                  <span> Check-Out Time is required.</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        @if (attendanceForm.hasError('timeInvalid')) {
+          <div class="col-12 mt-2">
+            <p-message
+              severity="error"
+              text="Note: Check-in time must be earlier than Check-out time!"
+              styleClass="w-full"
+            >
+            </p-message>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="submitBlock">
+      <p-button label="Cancel" severity="secondary" (click)="visible = false" />
+      <p-button label="submit" (click)="submit()" class="ml-2" />
+    </div>
+  </p-dialog>
+</form>

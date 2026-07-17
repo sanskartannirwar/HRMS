@@ -1,0 +1,124 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "employeeCode": "EMP001",
+      "fullName": "Rahul Sharma",
+      "email": "rahul.sharma@company.com",
+      "phone": "9876543210",
+      "department": "IT",
+      "designation": "Software Engineer",
+      "role": "Employee",
+      "status": "Active",
+      "leaveBalance": 12
+    },
+    {
+      "id": 2,
+      "employeeCode": "EMP002",
+      "fullName": "Priya Patel",
+      "email": "priya.patel@company.com",
+      "phone": "9876543211",
+      "department": "HR",
+      "designation": "HR Manager",
+      "role": "HR",
+      "status": "Active",
+      "leaveBalance": 12
+    },
+    {
+      "id": 3,
+      "employeeCode": "EMP003",
+      "fullName": "Amit Kumar",
+      "email": "admin@company.com",
+      "phone": "9876543212",
+      "department": "Administration",
+      "designation": "Admin Head",
+      "role": "Admin",
+      "status": "Active",
+      "leaveBalance": 12
+    },
+    {
+      "id": 4,
+      "employeeCode": "EMP004",
+      "fullName": "Sneha Gupta",
+      "email": "sneha.gupta@company.com",
+      "phone": "9876543213",
+      "department": "IT",
+      "designation": "UI/UX Designer",
+      "role": "Employee",
+      "status": "Active",
+      "leaveBalance": 12
+    },
+    {
+      "id": 5,
+      "employeeCode": "EMP005",
+      "fullName": "Vikas Malhotra",
+      "email": "vikas.malhotra@company.com",
+      "phone": "9876543214",
+      "department": "Finance",
+      "designation": "Accountant",
+      "role": "Employee",
+      "status": "Active",
+      "leaveBalance": 12
+    },
+    {
+      "id": 6,
+      "employeeCode": "EMP006",
+      "fullName": "Neha Verma",
+      "email": "neha.verma@company.com",
+      "phone": "9876543215",
+      "department": "Marketing",
+      "designation": "Marketing Executive",
+      "role": "Employee",
+      "status": "Active",
+      "leaveBalance": 12
+    },
+    {
+      "id": 7,
+      "employeeCode": "EMP007",
+      "fullName": "Arjun Singh",
+      "email": "arjun.singh@company.com",
+      "phone": "9876543216",
+      "department": "Operations",
+      "designation": "Operations Executive",
+      "role": "Employee",
+      "status": "Active",
+      "leaveBalance": 12
+    },
+    {
+      "id": 8,
+      "employeeCode": "EMP008",
+      "fullName": "Karan Mehta",
+      "email": "karan.mehta@company.com",
+      "phone": "9876543217",
+      "department": "IT",
+      "designation": "Frontend Developer",
+      "role": "Employee",
+      "status": "Inactive",
+      "leaveBalance": 12
+    },
+    {
+      "id": 9,
+      "employeeCode": "EMP009",
+      "fullName": "Pooja Shah",
+      "email": "pooja.shah@company.com",
+      "phone": "9876543218",
+      "department": "Finance",
+      "designation": "Finance Analyst",
+      "role": "Employee",
+      "status": "Active",
+      "leaveBalance": 12
+    },
+    {
+      "id": 10,
+      "employeeCode": "EMP010",
+      "fullName": "Rohan Das",
+      "email": "rohan.das@company.com",
+      "phone": "9876543219",
+      "department": "IT",
+      "designation": "QA Engineer",
+      "role": "Employee",
+      "status": "Active",
+      "leaveBalance": 12
+    }
+  ]
+}

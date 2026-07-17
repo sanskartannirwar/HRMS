@@ -1,0 +1,5 @@
+.contentCard {
+  overflow-y: scroll;
+  scrollbar-width: auto;
+  margin-bottom: 15px;
+}

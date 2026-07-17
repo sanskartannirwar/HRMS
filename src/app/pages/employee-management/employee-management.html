@@ -1,0 +1,206 @@
+<div class="topContent">
+  <h2><b>Employee Management </b></h2>
+  <p-button label="Add Employee" severity="success" (click)="showDialogAdd()"> </p-button>
+</div>
+
+@if (isLoading) {
+  <app-loader-spinner [isLoading]="isLoading"></app-loader-spinner>
+} @else {
+  <app-table-component
+    [colArray]="collist"
+    [gridData]="data"
+    (onEdit)="showDialogEdit($event)"
+    [paginator]="true"
+    [rows]="5"
+    (onDelete)="deleteEmployee($event)"
+  >
+  </app-table-component>
+}
+
+<p-confirmDialog></p-confirmDialog>
+
+<form [formGroup]="employeeForm">
+  <p-dialog
+    header="{{ isEditMode ? 'Edit Employee' : 'Add employee' }}"
+    [modal]="true"
+    [(visible)]="visible"
+    [style]="{ width: '50rem' }"
+    [focusOnShow]="false"
+  >
+    <div class="grid">
+      <div class="col-4">
+        <div class="mb-4 mt-2">
+          <p-floatlabel variant="on">
+            <input pInputText id="" formControlName="fullName" autocomplete="off" />
+            <label for=""> Enter Full Name</label>
+          </p-floatlabel>
+          @if (
+            employeeForm.get('fullName')?.invalid &&
+            (employeeForm.get('fullName')?.touched || employeeForm.get('fullName')?.dirty)
+          ) {
+            <div class="text-danger small mt-1">
+              @if (employeeForm.get('fullName')?.hasError('required')) {
+                <span> Full Name is required.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-4">
+        <div class="mb-4 mt-2">
+          <p-floatlabel variant="on">
+            <p-select
+              [options]="departments"
+              formControlName="department"
+              optionLabel="label"
+              optionValue="value"
+              class="w-full"
+            ></p-select>
+            <label for="float-label">Select departments</label>
+          </p-floatlabel>
+          @if (
+            employeeForm.get('department')?.invalid &&
+            (employeeForm.get('department')?.touched || employeeForm.get('department')?.dirty)
+          ) {
+            <div class="text-danger small mt-1">
+              @if (employeeForm.get('department')?.hasError('required')) {
+                <span> Department is required.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-4">
+        <div class="mb-4 mt-2">
+          <p-floatlabel variant="on">
+            <p-select
+              [options]="designations"
+              formControlName="designation"
+              optionLabel="label"
+              optionValue="value"
+              class="w-full"
+            ></p-select>
+            <label for="float-label">Select Designations</label>
+          </p-floatlabel>
+
+          @if (
+            employeeForm.get('designation')?.invalid &&
+            (employeeForm.get('designation')?.touched || employeeForm.get('designation')?.dirty)
+          ) {
+            <div class="text-danger small mt-1">
+              @if (employeeForm.get('designation')?.hasError('required')) {
+                <span> Designation is required.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-4">
+        <div class="mb-4 mt-2">
+          <p-floatlabel variant="on">
+            <input
+              pInputText
+              id=""
+              formControlName="phone"
+              autocomplete="off"
+              maxlength="10"
+              min="1"
+              step="1"
+              onkeypress="
+                return event.keyCode === 8 || (event.charCode >= 48 && event.charCode <= 57);
+              "
+            />
+            <label for=""> Enter Phone</label>
+          </p-floatlabel>
+
+          @if (
+            employeeForm.get('phone')?.invalid &&
+            (employeeForm.get('phone')?.touched || employeeForm.get('phone')?.dirty)
+          ) {
+            <div class="text-danger small mt-1">
+              @if (employeeForm.get('phone')?.hasError('required')) {
+                <span> Phone is required.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-4">
+        <div class="mb-4 mt-2">
+          <p-floatlabel variant="on">
+            <p-select
+              [options]="role"
+              formControlName="role"
+              optionLabel="label"
+              optionValue="value"
+              class="w-full"
+            ></p-select>
+            <label for="float-label">Select Role</label>
+          </p-floatlabel>
+          @if (
+            employeeForm.get('role')?.invalid &&
+            (employeeForm.get('role')?.touched || employeeForm.get('role')?.dirty)
+          ) {
+            <div class="text-danger small mt-1">
+              @if (employeeForm.get('role')?.hasError('required')) {
+                <span> Role is required.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-4">
+        <div class="mb-4 mt-2">
+          <p-floatlabel variant="on">
+            <input pInputText id="" formControlName="email" autocomplete="off" />
+            <label for=""> Enter Email</label>
+          </p-floatlabel>
+          @if (
+            employeeForm.get('email')?.invalid &&
+            (employeeForm.get('email')?.touched || employeeForm.get('email')?.dirty)
+          ) {
+            <div class="text-danger small mt-1">
+              @if (employeeForm.get('email')?.hasError('required')) {
+                <span> Email is required.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-4">
+        <div class="mb-4 mt-2">
+          <p-floatlabel variant="on">
+            <p-select
+              [options]="statusOptions"
+              formControlName="status"
+              optionLabel="label"
+              optionValue="value"
+              class="w-full"
+            ></p-select>
+            <label for="float-label">Select Status</label>
+          </p-floatlabel>
+          @if (
+            employeeForm.get('status')?.invalid &&
+            (employeeForm.get('status')?.touched || employeeForm.get('status')?.dirty)
+          ) {
+            <div class="text-danger small mt-1">
+              @if (employeeForm.get('status')?.hasError('required')) {
+                <span> Status is required.</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="submitBlock">
+      <p-button label="Cancel" severity="secondary" (click)="visible = false" />
+      <p-button label="submit" (click)="submit()" class="ml-2" />
+    </div>
+  </p-dialog>
+</form>

@@ -1,0 +1,40 @@
+{
+  "attendance": [
+    {
+      "id": 201,
+      "employeeId": 1,
+      "employeeName": "Rahul Sharma",
+      "date": "2026-05-21",
+      "checkInTime": "09:10",
+      "checkOutTime": "18:20",
+      "status": "Present"
+    },
+    {
+      "id": 202,
+      "employeeId": 4,
+      "employeeName": "Sneha Gupta",
+      "date": "2026-05-21",
+      "checkInTime": "09:05",
+      "checkOutTime": "17:45",
+      "status": "Present"
+    },
+    {
+      "id": 203,
+      "employeeId": 8,
+      "employeeName": "Karan Mehta",
+      "date": "2026-05-21",
+      "checkInTime": "",
+      "checkOutTime": "",
+      "status": "Absent"
+    },
+    {
+      "id": 204,
+      "employeeId": 10,
+      "employeeName": "Rohan Das",
+      "date": "2026-05-21",
+      "checkInTime": "09:30",
+      "checkOutTime": "13:00",
+      "status": "Half Day"
+    }
+  ]
+}

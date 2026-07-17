@@ -1,0 +1,34 @@
+.loginBox {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  justify-content: center;
+  background-image: url('https://d2d1s3b58ci0ra.cloudfront.net/2020/02/hr-portal-software-development-case-study-scaled.jpeg');
+  background-size: cover;
+  align-items: center;
+}
+
+.custom-login-header {
+  font-size: 2rem;
+  font-weight: 800;
+  padding: 1.5rem 1.5rem 0 1.5rem;
+ 
+}
+
+.login-card {
+  width: 600px !important;
+  height: 380px !important;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 60px;
+}
+
+.inputbox {
+  margin-bottom: 14px;
+}
+/* 
+::ng-deep .submitButton button {
+ display: flex;
+
+} */

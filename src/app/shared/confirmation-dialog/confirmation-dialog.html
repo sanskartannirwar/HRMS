@@ -1,0 +1,14 @@
+<p-dialog
+  header="Confirmation"
+  [(visible)]="visible"
+  [modal]="true"
+  [style]="{ width: '25rem' }"
+  (onHide)="cancel()"
+>
+  <div class="my-3">Are you sure you want to Logout ?</div>
+
+  <div class="flex justify-content-end gap-2 mt-3">
+    <p-button label="Cancel" severity="secondary" (click)="cancel()" />
+    <p-button label="Yes" (click)="confirm()" />
+  </div>
+</p-dialog>

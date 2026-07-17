@@ -1,0 +1,37 @@
+<div class="container-fluid px-4 border-bottom">
+  <header class="d-flex align-items-center justify-content-between py-2">
+    <a href="/" class="d-flex align-items-center text-dark text-decoration-none">
+      <svg class="bi me-2" width="40" height="32"><use xlink:href="#bootstrap"></use></svg>
+      <span class="fs-4">Dashboard</span>
+    </a>
+
+    <div class="flex align-items-center">
+      <button
+        pRipple
+        type="button"
+        class="p-link d-flex align-items-center border-0 bg-transparent p-2 rounded cursor-pointer gap-2 profile-trigger"
+        (click)="menu.toggle($event)"
+      >
+        <img
+          src="https://url-shortener.me/CDOW"
+          alt="User Profile"
+          class="rounded-circle"
+          height="40px"
+          width="40px"
+        />
+        <strong class="text-dark">{{ empName }} | {{ userItem }}</strong>
+        <span class="pi pi-chevron-down text-muted small"></span>
+      </button>
+
+      <p-menu #menu [model]="items" [popup]="true" appendTo="body"></p-menu>
+    </div>
+  </header>
+</div>
+
+<p-button label="Logout" icon="pi pi-sign-out" (click)="confirmLogout()" />
+
+<app-confirmation-dialog
+  [(visible)]="visible"
+  (onConfirm)="executeLogout()"
+  message="Are You sure you want to logout "
+></app-confirmation-dialog>

@@ -1,0 +1,34 @@
+{
+  "leaves": [
+    {
+      "id": 101,
+      "employeeId": 1,
+      "employeeName": "Rahul Sharma",
+      "leaveType": "Casual",
+      "fromDate": "2026-05-25",
+      "toDate": "2026-05-27",
+      "reason": "Family function",
+      "status": "Pending"
+    },
+    {
+      "id": 102,
+      "employeeId": 4,
+      "employeeName": "Sneha Gupta",
+      "leaveType": "Sick",
+      "fromDate": "2026-05-18",
+      "toDate": "2026-05-19",
+      "reason": "Fever",
+      "status": "Approved"
+    },
+    {
+      "id": 103,
+      "employeeId": 7,
+      "employeeName": "Arjun Singh",
+      "leaveType": "Earned",
+      "fromDate": "2026-06-01",
+      "toDate": "2026-06-03",
+      "reason": "Vacation",
+      "status": "Rejected"
+    }
+  ]
+}

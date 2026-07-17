@@ -1,0 +1,30 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'primeicons/primeicons.css';
+
+.star-ui {
+  color: red;
+}
+
+/* body {
+  overflow: hidden;
+} */
+
+.submitBlock {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.topContent {
+  display: flex;
+  justify-content: space-between;
+  margin-right: 18px;
+}
+
+.main-title {
+  display: flex;
+  justify-content: space-between;
+  width: 99%;
+  padding-top: 15px;
+  margin-left: 9px;
+}
